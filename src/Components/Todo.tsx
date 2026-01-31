@@ -32,7 +32,7 @@ const Todo = ({ todo, onDelete, toggleComplete }: PropsType) => {
           </div>
           <div
             onClick={() => onDelete(todo.id)}
-            className="text-red-500 text-2xl cursor-pointer"
+            className="text-red-500 text-xl cursor-pointer"
           >
             <FaDeleteLeft />
           </div>

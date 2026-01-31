@@ -2,13 +2,13 @@ import { useState } from "react";
 import Header from "./Header";
 import Form from "./Form";
 import Todo from "./Todo";
-import Filtered from "./Filtered";
 
 interface StateProps {
   id: number;
   task: string;
   completed: boolean;
 }
+
 const TodoWrapper = () => {
   const [todos, setTodos] = useState<StateProps[]>([]);
 
@@ -29,11 +29,12 @@ const TodoWrapper = () => {
   };
 
 
+  
+
   return (
     <div className="flex flex-col justify-center items-center  mt-50">
       <Header />
       <Form onAdd={onAdd} />
-      <Filtered todos={todos} />
       {todos.map((todo) => {
         return (
           <Todo
