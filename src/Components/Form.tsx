@@ -10,9 +10,7 @@ const Form = ({ onAdd }: PropsFromParent) => {
   const [values, setValues] = useState<InputType>({ task: "" });
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = event.target;
-    console.log(value);
-    
+    const { name, value } = event.target;    
     setValues((prevSta) => {
       return { ...prevSta, [name]: value };
     });
@@ -20,7 +18,6 @@ const Form = ({ onAdd }: PropsFromParent) => {
 
   const onSubmitHandle = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    onAdd(values.task);
     setValues({ task: "" });
   };
 

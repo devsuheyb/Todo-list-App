@@ -3,7 +3,6 @@ import Header from "./Header";
 import Form from "./Form";
 import Todo from "./Todo";
 import Filtered from "./Filtered";
-import { todo } from "node:test";
 
 interface StateProps {
   id: number;
@@ -23,14 +22,17 @@ const TodoWrapper = () => {
     const newTodo = todos.filter((todo) => todo.id !==id);
     setTodos(newTodo)
   }
-
+  const toggleComplete=(id:number)=>{
+    const toggleValue = todos.map((todo)=> todo.id ===id ? {...todo,completed:!todo.completed}:todo)
+    setTodos(toggleValue)
+  }
   return (
     <div className="flex flex-col justify-center items-center  mt-50">
       <Header />
       <Form onAdd={onAdd} />
       <Filtered />
       {todos.map((todo) => {
-        return <Todo key={todo.id} todo={todo} onDelete={onDelete} />;
+        return <Todo toggleComplete={toggleComplete} key={todo.id} todo={todo} onDelete={onDelete} />;
       })}
     </div>
   );
