@@ -1,13 +1,19 @@
-import { useState } from "react";
+import React, { useState } from "react";
 
-interface TodoType {
-  id: number;
-  todo: string;
+interface InputType {
+  task: string;
 }
 
 const Form = () => {
-  const [values, setValues] = useState<TodoType>({ id: 0, todo: "" });
+  const [values, setValues] = useState<InputType>({task: "" });
 
+  const handleChange=(event:React.ChangeEvent<HTMLInputElement>)=>{
+    const {name,value} = event.target;
+    setValues(prevSta=>{
+      return {...prevSta,[name]:value}
+    })
+
+  }
   return (
     <div className="flex flex-col items-center justify-center my-10 w-80  ">
       <div className="w-full  px-1 py-5 border border-purple-500 rounded-2xl">
@@ -17,15 +23,16 @@ const Form = () => {
           method="post"
         >
           <input
+            onChange={handleChange}
             className="border flex-1 pl-2 py-1 border-purple-500     focus:outline-none
-         focus:ring-1 focus:ring-purple-500 rounded-2xl"
+                      focus:ring-1 focus:ring-purple-500 rounded-2xl"
             type="text"
             placeholder="what is your task today.."
-            name="todo"
-            value={values.todo}
+            name="task"
+            value={values.task}
           />
           <button
-            className="text-md ml-1 cursor-pointer border-purple-500 rounded-2xl py-1 capitalize px-2 border hover:bg-purple-500 hover:text-white"
+            className="text-md ml-1 cursor-pointer bg-purple-500 rounded-2xl py-1 capitalize px-2 border hover:bg-purple-600 text-white"
             type="submit"
           >
             add
