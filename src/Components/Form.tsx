@@ -8,16 +8,24 @@ const Form = () => {
   const [values, setValues] = useState<InputType>({task: "" });
 
   const handleChange=(event:React.ChangeEvent<HTMLInputElement>)=>{
-    const {name,value} = event.target;
+    const {name,value} = event.target;  
     setValues(prevSta=>{
       return {...prevSta,[name]:value}
     })
-
   }
+
+
+  const onSubmitHandle=(event:React.SubmitEvent<HTMLFormElement>)=>{
+    event.preventDefault();
+    
+    setValues({task:""})
+  }
+
   return (
     <div className="flex flex-col items-center justify-center my-10 w-80  ">
       <div className="w-full  px-1 py-5 border border-purple-500 rounded-2xl">
         <form
+           onSubmit={onSubmitHandle}
           className="flex  items-center justify-center  "
           action=""
           method="post"
