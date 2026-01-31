@@ -22,7 +22,7 @@ const Form = ({ onAdd }: PropsFromParent) => {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center my-10 w-80  ">
+    <div className="flex flex-col items-center justify-center my-10 w-90  ">
       <div className="w-full  px-1 py-5 border border-purple-500 rounded-2xl">
         <form
           onSubmit={onSubmitHandle}
